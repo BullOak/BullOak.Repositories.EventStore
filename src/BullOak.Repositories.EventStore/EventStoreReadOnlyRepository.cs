@@ -1,12 +1,8 @@
-﻿using BullOak.Repositories.EventStore.Events;
-using BullOak.Repositories.EventStore.Metadata;
-using EventStore.Client;
-
-namespace BullOak.Repositories.EventStore
+﻿namespace BullOak.Repositories.EventStore
 {
+    using Events;
     using System;
     using System.Collections.Generic;
-    using System.Diagnostics;
     using System.Linq;
     using System.Threading.Tasks;
     using Streams;
