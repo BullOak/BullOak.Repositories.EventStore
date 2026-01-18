@@ -40,16 +40,10 @@ namespace BullOak.Repositories.EventStore.Test.Integration.StepDefinitions
             EventStoreIntegrationContext.TeardownNode();
         }
 
-        [Given(@"the (tcp|grpc) protocol is being used")]
-        public Task GivenProtocolIsBeingUsed(string protocol)
+        [Given(@"the grpc protocol is being used")]
+        public Task GivenProtocolIsBeingUsed()
         {
-            var chosenProtocol = Enum.Parse<Protocol>(ToCamelCase(protocol));
-            return context.BuildRepositories(chosenProtocol);
-        }
-
-        private static string ToCamelCase(string text)
-        {
-            return CultureInfo.CurrentCulture.TextInfo.ToTitleCase(text);
+            return context.BuildRepositories();
         }
     }
 }

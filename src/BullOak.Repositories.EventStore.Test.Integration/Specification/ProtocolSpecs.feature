@@ -12,5 +12,4 @@ Specs should be functional by both tcp and grpc protocols
         And stream position should be 2
         Examples:
           | protocol |
-          | tcp      |
           | grpc     |

@@ -1,15 +1,17 @@
-﻿namespace BullOak.Repositories.EventStore.Events
+﻿
+
+namespace BullOak.Repositories.EventStore.Events
 {
+
     using Metadata;
     using Newtonsoft.Json;
     using StateEmit;
     using System;
     using System.Linq;
     using System.Collections.Generic;
-    using global::EventStore.Client;
-    using global::EventStore.ClientAPI;
     using System.Collections.Concurrent;
     using System.Text.RegularExpressions;
+    using global::EventStore.Client;
 
     public static class EventConversion
     {
@@ -26,19 +28,10 @@
                 stateFactory
             );
 
-        public static StoredEvent ToStoredEvent(this RecordedEvent resolvedEvent, ICreateStateInstances stateFactory)
-            => ToStoredEvent(
-                resolvedEvent.EventStreamId,
-                resolvedEvent.EventNumber,
-                resolvedEvent.Data,
-                resolvedEvent.Metadata,
-                resolvedEvent.EventType,
-                stateFactory
-            );
-
         public static StoredEvent ToStoredEvent(string streamId, long eventNumber, ReadOnlyMemory<byte> data, ReadOnlyMemory<byte> meta,
             string eventTypeName, ICreateStateInstances stateFactory)
         {
+
             var serializedEvent = System.Text.Encoding.UTF8.GetString(data.Span);
 
             var metadata = LoadMetadata(eventTypeName, meta);

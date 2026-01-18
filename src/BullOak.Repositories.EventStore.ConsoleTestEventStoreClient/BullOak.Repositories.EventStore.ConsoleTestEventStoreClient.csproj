@@ -6,10 +6,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="EventStore.Client.Grpc.Operations" Version="22.0.0" />
-    <PackageReference Include="EventStore.Client.Grpc.ProjectionManagement" Version="22.0.0" />
-    <PackageReference Include="EventStore.Client.Grpc.Streams" Version="22.0.0" />
-    <PackageReference Include="Grpc.Net.Client" Version="2.53.0" />
+    <PackageReference Include="EventStore.Client.Grpc.Operations" />
+    <PackageReference Include="EventStore.Client.Grpc.ProjectionManagement" />
+    <PackageReference Include="EventStore.Client.Grpc.Streams" />
   </ItemGroup>
 
 </Project>

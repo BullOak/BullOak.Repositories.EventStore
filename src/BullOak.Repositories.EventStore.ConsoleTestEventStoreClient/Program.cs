@@ -1,12 +1,9 @@
 ﻿using System;
-using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 using EventStore.Client;
-using EventStore.Client.Projections;
 
 namespace BullOak.Repositories.EventStore.ConsoleTestEventStoreClient
 {
@@ -65,7 +62,7 @@ namespace BullOak.Repositories.EventStore.ConsoleTestEventStoreClient
             var isSuccess = await readResult.ReadState;
             var events = await readResult.Where(x=> x.Event != null).ToListAsync();
 
-            
+
             var eventCount = events.Count;
 
             var readResultStream = client.ReadStreamAsync(Direction.Forwards, "dokimi-2", StreamPosition.Start);
@@ -107,4 +104,4 @@ namespace BullOak.Repositories.EventStore.ConsoleTestEventStoreClient
 // Softdeleted streams write with expected stream revision -1
 // Categories throw if tried to read when they are empty
 // Categories only get created and populated with data writter AFTER they're created
-// Tombstoned 
+// Tombstoned

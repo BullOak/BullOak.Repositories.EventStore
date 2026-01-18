@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "isRoot": true,
+  "tools": {
+    "dotnet-purge": {
+      "version": "0.0.13",
+      "commands": [
+        "dotnet-purge"
+      ],
+      "rollForward": false
+    }
+  }
+}
