@@ -1,13 +1,10 @@
 ﻿namespace BullOak.Repositories.EventStore
 {
-    using System;
-    using System.Globalization;
     using Events;
     using Metadata;
     using Newtonsoft.Json.Linq;
     using StateEmit;
     using EsClientV20 = global::EventStore.Client;
-    using EsClientV5 = global::EventStore.ClientAPI;
 
     public static class ItemWithTypeExtensions
     {
@@ -31,22 +28,6 @@
             return new EsClientV20.EventData(
                 EsClientV20.Uuid.NewUuid(),
                 @event.type.Name,
-                System.Text.Encoding.UTF8.GetBytes(eventAsJson.ToString()),
-                MetadataSerializer.Serialize(metadata));
-        }
-
-        public static EsClientV5.EventData CreateV5EventData(this ItemWithType @event, IDateTimeProvider dateTimeProvider)
-        {
-            var metadata = EventMetadata_V2.From(@event);
-            metadata.TimeStamp = dateTimeProvider.UtcNow;
-
-            var eventAsJson = JObject.FromObject(@event.instance);
-            eventAsJson.Remove(CanEditJsonFieldName);
-
-            return new EsClientV5.EventData(
-                Guid.NewGuid(),
-                @event.type.Name,
-                true,
                 System.Text.Encoding.UTF8.GetBytes(eventAsJson.ToString()),
                 MetadataSerializer.Serialize(metadata));
         }

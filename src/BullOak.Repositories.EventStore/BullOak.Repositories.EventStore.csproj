@@ -1,9 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-    <PropertyGroup>
-    <TargetFramework>net6.0</TargetFramework>
-    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+  <PropertyGroup>
+    <TargetFrameworks>net6.0;net7.0;net8.0;net9.0;net10.0</TargetFrameworks>
     <LangVersion>latest</LangVersion>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
 
@@ -28,12 +28,12 @@
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-    <WarningsNotAsErrors></WarningsNotAsErrors>
+    <WarningsNotAsErrors/>
     <NoWarn>1701;1702;NU5104;</NoWarn>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-    <WarningsNotAsErrors></WarningsNotAsErrors>
+    <WarningsNotAsErrors/>
     <NoWarn>1701;1702;NU5104;</NoWarn>
   </PropertyGroup>
 
@@ -42,13 +42,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="BullOak.Repositories" Version="3.0.0-alpha-003" />
-    <PackageReference Include="EventStore.Client.Grpc" Version="22.0.0" />
-    <PackageReference Include="EventStore.Client.Grpc.Operations" Version="22.0.0" />
-    <PackageReference Include="EventStore.Client.Grpc.Streams" Version="22.0.0" />
-    <PackageReference Include="EventStore.Client" Version="22.0.0" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-    <PackageReference Include="Grpc.Net.Client" Version="2.53.0" />
-    <PackageReference Include="OneOf" Version="3.0.243" />
+    <PackageReference Include="BullOak.Repositories" />
+    <PackageReference Include="EventStore.Client.Grpc.Streams" />
+    <PackageReference Include="Newtonsoft.Json" />
+    <PackageReference Include="OneOf" />
+    <PackageReference Include="System.Linq.Async"/>
+      
+
   </ItemGroup>
 </Project>
