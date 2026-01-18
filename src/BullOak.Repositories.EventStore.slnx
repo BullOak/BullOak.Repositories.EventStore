@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Folder Name="/Solution Items/Build scripts/">
+    <File Path="../.github/workflows/build-on-push.yml" />
+    <File Path="../.github/workflows/build-pr.yml" />
+    <File Path="../.github/workflows/build-version-tag.yml" />
+  </Folder>
+  <Folder Name="/Test/">
+    <Project Path="Benchmark/Benchmark.csproj" />
+    <Project Path="BullOak.Repositories.EventStore.ConsoleTestEventStoreClient/BullOak.Repositories.EventStore.ConsoleTestEventStoreClient.csproj" />
+    <Project Path="BullOak.Repositories.EventStore.Test.Integration/BullOak.Repositories.EventStore.Test.Integration.csproj" />
+    <Project Path="BullOak.Repositories.EventStore.Test.Unit/BullOak.Repositories.EventStore.Test.Unit.csproj" />
+    <Project Path="BullOak.Repositories.EventStore.TestingExtras/BullOak.Repositories.EventStore.TestingExtras.csproj" />
+  </Folder>
+  <Project Path="BullOak.Repositories.EventStore/BullOak.Repositories.EventStore.csproj" />
+</Solution>
